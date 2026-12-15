@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+    body {
+        background-color: #F6F4EE;
+        color: #1A241E;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, .font-editorial {
+        font-family: var(--font-serif);
+    }
+
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.botanical-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E6E1D6;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(27, 67, 50, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.botanical-card-hover:hover {
+    border-color: #B7C9BE;
+    box-shadow: 0 10px 26px -10px rgba(27, 67, 50, 0.14);
+    transform: translateY(-2px);
+}
+
+.botanical-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #D8D2C5;
+    background-color: #FCFBF8;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.875rem;
+    color: #1A241E;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.botanical-input:focus {
+    outline: none;
+    border-color: #2D6A4F;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.14);
+}
+
+@media print {
+    header, footer, .no-print {
+        display: none !important;
+    }
+
+    body {
+        background-color: #FFFFFF !important;
+    }
+
+    .botanical-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+}
